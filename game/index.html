@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINSPELL — the word that leads to the next word</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">⛓️ CHAINSPELL</span>
+      <span class="tagline">one word leads to the next</span>
+    </div>
+    <div class="meters">
+      <div class="meter"><span class="meter-label">TIME</span><span id="timer" class="meter-value">1:30</span></div>
+      <div class="meter"><span class="meter-label">SCORE</span><span id="score" class="meter-value">0</span></div>
+      <div class="meter"><span class="meter-label">CHAIN ×</span><span id="combo" class="meter-value">1.00</span></div>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="board-wrap">
+      <div id="chain-banner">
+        <span id="chain-banner-text">First word: any word, 3+ letters!</span>
+      </div>
+      <div id="board" role="grid" aria-label="letter board"></div>
+      <div id="word-tray">
+        <span id="current-word" class="current-word">…</span>
+        <button id="submit-btn" type="button">SPELL IT ✓</button>
+        <button id="clear-btn" type="button">CLEAR ✕</button>
+      </div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </section>
+
+    <aside id="side">
+      <div class="panel" id="next-panel">
+        <div class="panel-title">NEXT WORD MUST START WITH</div>
+        <div id="next-letter" class="next-letter">ANY</div>
+        <div id="next-hint" class="next-hint">any letter — open the chain!</div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">WORDS YOU SPELLED <span id="word-count">0</span></div>
+        <ul id="found-list" class="found-list"></ul>
+        <div id="found-empty" class="found-empty">No words yet — spell your first!</div>
+      </div>
+      <div class="panel actions">
+        <button id="hint-btn" type="button">💡 HINT (−15)</button>
+        <button id="shuffle-btn" type="button">🔀 SHUFFLE (−10)</button>
+        <button id="howto-btn" type="button">❓ HOW TO PLAY</button>
+      </div>
+      <div class="panel twist">
+        <div class="panel-title">⚡ THE TWIST</div>
+        <p>Every word hands you its <b>last letter</b> — the next word must start with it.
+        Spelled letters vanish and fresh ones rain down, so the board never sits still.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <span>⌨️ Click tiles or type letters · Enter = spell it · Backspace = undo · Esc = clear · H = hint</span>
+    <span>90 seconds · words of 3+ letters · longer words score more</span>
+  </footer>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-card" id="overlay-card"></div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
